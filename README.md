@@ -25,6 +25,17 @@ Before using this node, you need to configure your h2oGPTe credentials:
 
 This node provides full coverage of the h2oGPTe API. Additional documentation about the h2oGPTe API can be found in the official [h2oGPTe documentation](https://h2oai.github.io/h2ogpte/index.html).
 
+## Publishing
+
+`.github/workflows/npm-publish.yaml` publishes the package to npm when a GitHub release is published or a `v*` tag is pushed. The tag must match the `version` in `package.json` (`v0.1.3` for `0.1.3`). Versions with a prerelease suffix (`0.2.0-beta.1`) go out under the `next` dist-tag.
+
+The workflow authenticates with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) through GitHub Actions OIDC, so there is no npm token in the repository, and every version carries a provenance attestation. The job runs in the `npm` environment, which only accepts deployments from `main` and `v*` tags.
+
+To release:
+
+1. Bump `version` in `package.json` in a pull request and merge it.
+2. Create a release on GitHub with a new tag `v<version>` on `main`.
+
 ## License
 
 [MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
