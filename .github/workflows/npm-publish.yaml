@@ -67,6 +67,4 @@ jobs:
       - if: steps.version.outputs.skip != 'true'
         env:
           DIST_TAG: ${{ steps.version.outputs.dist_tag }}
-          # Optional repo secret; npm uses OIDC trusted publishing when it is unset.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public --tag "$DIST_TAG"
