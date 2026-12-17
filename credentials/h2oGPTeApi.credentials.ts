@@ -27,7 +27,7 @@ export class h2oGPTeApi implements ICredentialType {
 	};
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{ $credentials.url.replace(new RegExp("\/+$"),"") + "/api/v1" }}',
+			baseURL: '={{ $credentials.url.replace(new RegExp("/+$"),"") + "/api/v1" }}',
 			headers: { 'Content-Type': 'application/json' },
 			returnFullResponse: true,
 			method: 'GET',

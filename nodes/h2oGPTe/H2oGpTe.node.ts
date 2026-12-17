@@ -1,4 +1,4 @@
-import { INodeType, INodeTypeDescription, NodeConnectionType } from 'n8n-workflow';
+import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
 export class H2oGpTe implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'h2oGPTe',
@@ -6,14 +6,15 @@ export class H2oGpTe implements INodeType {
 		description:
 			'h2oGPTe is an AI-powered search assistant for your internal teams to answer questions gleaned from large volumes of documents, websites and workplace content.',
 		version: 1,
+		usableAsTool: true,
 		group: ['transform'],
 		subtitle: '={{ $parameter["operation"] }}',
 		defaults: { name: 'h2oGPTe' },
 		icon: "file:h2ogpte.svg",
-		inputs: [NodeConnectionType.Main],
-		outputs: [NodeConnectionType.Main],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		requestDefaults: {
-			baseURL: '={{ $credentials.url.replace(new RegExp("\/+$"),"") + "/api/v1" }}',
+			baseURL: '={{ $credentials.url.replace(new RegExp("/+$"),"") + "/api/v1" }}',
 			headers: { 'Content-Type': 'application/json' },
 			returnFullResponse: true,
 		},
