@@ -4,7 +4,9 @@ This is an n8n community node that integrates n8n with h2oGPTe.
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/verified-install/) in the n8n community nodes documentation.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/gui-installation) in the n8n community nodes documentation.
+
+n8n 3.x blocks installing this package by default, because it isn't verified by n8n. Set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your n8n instance first.
 
 ## Configuration
 
@@ -23,7 +25,14 @@ Before using this node, you need to configure your h2oGPTe credentials:
 
 ## Supported Resources
 
-This node provides full coverage of the h2oGPTe API. Additional documentation about the h2oGPTe API can be found in the official [h2oGPTe documentation](https://h2oai.github.io/h2ogpte/index.html).
+This node provides 225 operations, which is part of the h2oGPTe API: version 1.7.6 of the Python SDK exposes 385. Additional documentation about the h2oGPTe API can be found in the official [h2oGPTe documentation](https://h2oai.github.io/h2ogpte/index.html).
+
+## Known Limitations
+
+File upload doesn't work yet. These operations take the file as text, so they can't send a file from an earlier node:
+
+- **Document Ingestion:** Uploads File to H2OGPTe Instance
+- **Collection:** Updates Collection Thumbnail, Creates a Job to Update Collection Thumbnail
 
 ## Publishing
 
