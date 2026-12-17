@@ -321,7 +321,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/collections/{{ $parameter["collection_id"] }}/documents/{document_id}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/documents/{{ $parameter["document_id"] }}',
 							},
 						},
 					},
@@ -421,7 +421,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/collections/{{ $parameter["collection_id"] }}/permissions/{username}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/permissions/{{ $parameter["username"] }}',
 							},
 						},
 					},
@@ -443,7 +443,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/collections/{{ $parameter["collection_id"] }}/documents/{document_id}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/documents/{{ $parameter["document_id"] }}',
 							},
 						},
 					},
@@ -499,7 +499,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'GET',
-								url: '=/collections/{{ $parameter["collection_id"] }}/chunks/{chunk_ids}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/chunks/{{ $parameter["chunk_ids"] }}',
 							},
 						},
 					},
@@ -523,7 +523,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/collections/{{ $parameter["collection_id"] }}/group_permissions/{group_id}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/group_permissions/{{ $parameter["group_id"] }}',
 							},
 						},
 					},
@@ -534,7 +534,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/collections/{{ $parameter["collection_id"] }}/permissions/{username}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/permissions/{{ $parameter["username"] }}',
 							},
 						},
 					},
@@ -854,7 +854,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'POST',
-								url: '=/models/{{ $parameter["model_name"] }}/self_test/{mode}',
+								url: '=/models/{{ $parameter["model_name"] }}/self_test/{{ $parameter["mode"] }}',
 							},
 						},
 					},
@@ -902,7 +902,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/roles/{{ $parameter["role_id"] }}/permissions/{permission_name}',
+								url: '=/roles/{{ $parameter["role_id"] }}/permissions/{{ $parameter["permission_name"] }}',
 							},
 						},
 					},
@@ -913,7 +913,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/groups/{{ $parameter["group_id"] }}/roles/{role_names}',
+								url: '=/groups/{{ $parameter["group_id"] }}/roles/{{ $parameter["role_names"] }}',
 							},
 						},
 					},
@@ -924,7 +924,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/users/{{ $parameter["user_id"] }}/roles/{role_names}',
+								url: '=/users/{{ $parameter["user_id"] }}/roles/{{ $parameter["role_names"] }}',
 							},
 						},
 					},
@@ -935,7 +935,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/documents/{{ $parameter["document_id"] }}/users/{user_id}',
+								url: '=/documents/{{ $parameter["document_id"] }}/users/{{ $parameter["user_id"] }}',
 							},
 						},
 					},
@@ -1133,7 +1133,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/roles/{{ $parameter["role_id"] }}/permissions/{permission_name}',
+								url: '=/roles/{{ $parameter["role_id"] }}/permissions/{{ $parameter["permission_name"] }}',
 							},
 						},
 					},
@@ -1144,7 +1144,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/groups/{{ $parameter["group_id"] }}/roles/{role_names}',
+								url: '=/groups/{{ $parameter["group_id"] }}/roles/{{ $parameter["role_names"] }}',
 							},
 						},
 					},
@@ -1155,7 +1155,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/users/{{ $parameter["user_id"] }}/roles/{role_names}',
+								url: '=/users/{{ $parameter["user_id"] }}/roles/{{ $parameter["role_names"] }}',
 							},
 						},
 					},
@@ -1480,7 +1480,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/documents/{{ $parameter["document_id"] }}/tags/{tag_name}',
+								url: '=/documents/{{ $parameter["document_id"] }}/tags/{{ $parameter["tag_name"] }}',
 							},
 						},
 					},
@@ -1606,7 +1606,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/group_permissions/{group_id}',
+								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/group_permissions/{{ $parameter["group_id"] }}',
 							},
 						},
 					},
@@ -1617,7 +1617,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/permissions/{username}',
+								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/permissions/{{ $parameter["username"] }}',
 							},
 						},
 					},
@@ -1697,7 +1697,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/permissions/{username}',
+								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/permissions/{{ $parameter["username"] }}',
 							},
 						},
 					},
@@ -1708,7 +1708,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/group_permissions/{group_id}',
+								url: '=/prompt_templates/{{ $parameter["prompt_template_id"] }}/group_permissions/{{ $parameter["group_id"] }}',
 							},
 						},
 					},
@@ -2196,7 +2196,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'GET',
-								url: '=/chats/{{ $parameter["session_id"] }}/agent_server_directories/{directory_name}/stats',
+								url: '=/chats/{{ $parameter["session_id"] }}/agent_server_directories/{{ $parameter["directory_name"] }}/stats',
 							},
 						},
 					},
@@ -2433,7 +2433,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/roles/{{ $parameter["role_id"] }}/configurations/{key_names}',
+								url: '=/roles/{{ $parameter["role_id"] }}/configurations/{{ $parameter["key_names"] }}',
 							},
 						},
 					},
@@ -2444,7 +2444,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'DELETE',
-								url: '=/users/{{ $parameter["user_id"] }}/configurations/{key_names}',
+								url: '=/users/{{ $parameter["user_id"] }}/configurations/{{ $parameter["key_names"] }}',
 							},
 						},
 					},
@@ -2499,7 +2499,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'POST',
-								url: '=/users/{{ $parameter["user_id"] }}/configurations/{key_name}/reset',
+								url: '=/users/{{ $parameter["user_id"] }}/configurations/{{ $parameter["key_name"] }}/reset',
 							},
 						},
 					},
@@ -2510,7 +2510,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/roles/{{ $parameter["role_id"] }}/configurations/{key_name}',
+								url: '=/roles/{{ $parameter["role_id"] }}/configurations/{{ $parameter["key_name"] }}',
 							},
 						},
 					},
@@ -2532,7 +2532,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'PUT',
-								url: '=/users/{{ $parameter["user_id"] }}/configurations/{key_name}',
+								url: '=/users/{{ $parameter["user_id"] }}/configurations/{{ $parameter["key_name"] }}',
 							},
 						},
 					},
