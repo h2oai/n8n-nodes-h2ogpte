@@ -499,7 +499,7 @@ export class H2oGpTe implements INodeType {
 						routing: {
 							request: {
 								method: 'GET',
-								url: '=/collections/{{ $parameter["collection_id"] }}/chunks/{{ $parameter["chunk_ids"] }}',
+								url: '=/collections/{{ $parameter["collection_id"] }}/chunks/{{ String($parameter["chunk_ids"]).replace(/[[]|]/g, "").split(",").map((id) => id.trim()).join(",") }}',
 							},
 						},
 					},
