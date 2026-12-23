@@ -24,4 +24,33 @@ jobs:
 
       - run: npm run build
 
+      # n8n loads every version's icon from the entry file's folder, but lint checks it
+      # next to each version's file, so the package needs a copy in each folder.
+      - name: Check that the package contains all 8 icon files
+        run: |
+          npm pack --dry-run --json --ignore-scripts | node -e '
+            const packed = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            const files = new Set(packed[0].files.map((file) => file.path));
+            const icons = [
+              "dist/nodes/h2oGPTe/h2ogpte.svg",
+              "dist/nodes/h2oGPTe/h2ogpte.dark.svg",
+              "dist/nodes/h2oGPTe/v1/h2ogpte.svg",
+              "dist/nodes/h2oGPTe/v1/h2ogpte.dark.svg",
+              "dist/nodes/h2oGPTe/v2/h2ogpte.svg",
+              "dist/nodes/h2oGPTe/v2/h2ogpte.dark.svg",
+              "dist/credentials/h2ogpte.svg",
+              "dist/credentials/h2ogpte.dark.svg",
+            ];
+            const missing = icons.filter((icon) => !files.has(icon));
+            if (missing.length > 0) {
+              console.error(`Missing from the package:\n${missing.join("\n")}`);
+              process.exit(1);
+            }
+            console.log(`All ${icons.length} icon files are in the package`);
+          '
+
+      # The weekly API contract check only covers the endpoints in endpoints.txt.
+      - name: Check that every endpoint v2 calls is in the API contract list
+        run: node scripts/api-contract/check-used.mjs
+
       - run: npm test
