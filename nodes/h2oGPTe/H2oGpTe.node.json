@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-h2ogpte.h2oGpTe",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI"],
+	"subcategories": {
+		"AI": ["Miscellaneous", "Root Nodes"]
+	},
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.h2o.ai/enterprise-h2ogpte/guide/apis"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/h2oai/n8n-nodes-h2ogpte#readme"
+			}
+		]
+	}
+}

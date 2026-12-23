@@ -1,5 +1,5 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
-import { H2oGpTe } from '../nodes/h2oGPTe/H2oGpTe.node';
+import { H2oGpTeV1 as H2oGpTe } from '../../nodes/h2oGPTe/v1/H2oGpTeV1.node';
 
 const { properties } = new H2oGpTe().description;
 
