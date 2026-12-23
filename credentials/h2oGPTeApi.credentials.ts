@@ -2,7 +2,7 @@ import { ICredentialType, INodeProperties, IAuthenticateGeneric, ICredentialTest
 export class h2oGPTeApi implements ICredentialType {
 	name = 'h2oGPTeApi';
 	displayName = 'h2oGPTe API';
-	icon = { light: 'file:h2ogpte.svg', dark: 'file:h2ogpte.svg' } as const;
+	icon = { light: 'file:h2ogpte.svg', dark: 'file:h2ogpte.dark.svg' } as const;
 	documentationUrl = 'https://h2oai.github.io/h2ogpte/index.html';
 	properties: INodeProperties[] = [
 		{

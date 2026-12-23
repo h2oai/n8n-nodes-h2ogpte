@@ -1,0 +1,62 @@
+{
+	"name": "v1 Collection \u2192 Share Collection",
+	"nodes": [
+		{
+			"id": "0b1f6c1e-0000-4000-8000-000000000001",
+			"name": "When clicking 'Execute workflow'",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			],
+			"parameters": {}
+		},
+		{
+			"id": "0b1f6c1e-0000-4000-8000-000000000003",
+			"name": "Share Collection",
+			"type": "n8n-nodes-h2ogpte.h2oGpTe",
+			"typeVersion": 1,
+			"position": [
+				220,
+				0
+			],
+			"parameters": {
+				"resource": "collection",
+				"operation": "share_collection",
+				"collection_id": "my-collection",
+				"username": "jane.doe",
+				"additionalOptions": {}
+			},
+			"credentials": {
+				"h2oGPTeApi": {
+					"id": "dummy-credential",
+					"name": "h2oGPTe (dummy)"
+				}
+			}
+		}
+	],
+	"connections": {
+		"When clicking 'Execute workflow'": {
+			"main": [
+				[
+					{
+						"node": "Share Collection",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {
+		"Share Collection": [
+			{
+				"json": ""
+			}
+		]
+	}
+}

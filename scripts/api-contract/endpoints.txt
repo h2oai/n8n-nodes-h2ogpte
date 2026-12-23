@@ -1,0 +1,39 @@
+# The h2oGPTe REST endpoints that v2 of the node uses, as `METHOD /path`, with the
+# h2ogpte Python SDK method each one stands for. check.mjs fails if any of them is
+# missing from an SDK release's generated REST client (h2ogpte/rest_sync/api).
+# Path parameter names must match the SDK's resource_path exactly.
+
+# Collection
+POST /collections                                      # create_collection
+GET /collections/{collection_id}                       # get_collection
+GET /collections                                       # list_recent_collections (also the collection picker)
+POST /collections/delete_job                           # delete_collections
+POST /collections/{collection_id}/chunks/search        # search_chunks
+
+# Document
+GET /documents/{document_id}                           # get_document
+GET /collections/{collection_id}/documents             # list_documents_in_collection (also the document picker)
+POST /documents/delete_job                             # delete_documents
+POST /collections/{collection_id}/documents/delete_job # delete_documents_from_collection
+
+# Document → Ingest
+PUT /uploads                                           # upload
+POST /uploads/{upload_ids}/ingest/job                  # ingest_uploads
+POST /ingest/website/job                               # ingest_website
+POST /ingest/plain_text/job                            # ingest_from_plain_text
+POST /ingest/s3/job                                    # ingest_from_s3
+POST /ingest/gcs/job                                   # ingest_from_gcs
+POST /ingest/azure_blob_storage/job                    # ingest_from_azure_blob_storage
+
+# Chat
+POST /chats                                            # create_chat_session
+POST /chats/{session_id}/completions                   # connect(...).query()
+GET /messages/{message_id}/references                  # list_chat_message_references
+GET /chats/{session_id}/messages                       # list_chat_messages
+POST /chats/delete_job                                 # delete_chat_sessions
+
+# Shared
+GET /jobs/{job_id}                                     # _wait_for_completion → get_job
+GET /models                                            # get_llms (LLM picker)
+GET /embedding_models                                  # list_embedding_models (embedding model picker)
+GET /chats                                             # list_recent_chat_sessions (chat session picker)

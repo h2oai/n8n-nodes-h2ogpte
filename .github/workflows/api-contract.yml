@@ -1,0 +1,37 @@
+name: API contract
+
+# Checks that every h2oGPTe REST endpoint the node uses is still in the h2ogpte SDK:
+# the latest release and the versions customers run. It reads the SDK from PyPI only,
+# never an h2oGPTe server, and uses no secrets.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays, 06:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/api-contract/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['latest', '1.6.54', '1.7.3']
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check the endpoints against h2ogpte ${{ matrix.sdk }}
+        env:
+          SDK_VERSION: ${{ matrix.sdk }}
+        run: node scripts/api-contract/check.mjs "$SDK_VERSION"
